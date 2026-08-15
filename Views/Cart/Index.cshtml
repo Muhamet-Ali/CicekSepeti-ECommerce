@@ -1,0 +1,162 @@
+@model CicekSepeti.DTOs.Cart.CartViewModel
+@{
+    ViewData["Title"] = "Sepetim";
+}
+
+<main class="max-w-6xl mx-auto px-4 py-8">
+
+  <div class="mb-6">
+    <nav class="text-xs text-gray-500 flex items-center gap-2 mb-2">
+      <a asp-area="" asp-controller="Home" asp-action="Index" class="hover:text-brand-green">Ana Sayfa</a><span>/</span>
+      <span class="text-gray-800 font-semibold">Sepetim</span>
+    </nav>
+    <h1 class="text-2xl sm:text-3xl font-extrabold">Sepetim
+      @if (Model.TotalCount > 0)
+      {
+        <span class="text-gray-400 font-bold text-lg">(@Model.TotalCount urun)</span>
+      }
+    </h1>
+  </div>
+
+  @if (!Model.Items.Any())
+  {
+    <div class="bg-white rounded-2xl border border-gray-100 text-center py-16">
+      <div class="text-5xl mb-3"></div>
+      <p class="font-bold text-lg mb-1">Sepetin bos</p>
+      <a asp-area="" asp-controller="Home" asp-action="Index" class="text-sm font-semibold text-brand-green hover:underline">Alisverise basla</a>
+    </div>
+  }
+  else
+  {
+    <div class="grid lg:grid-cols-3 gap-6 items-start">
+
+      <!-- SOL: urunler -->
+      <div class="lg:col-span-2 flex flex-col gap-4">
+        @foreach (var item in Model.Items)
+        {
+          <div class="bg-white rounded-2xl border border-gray-100 p-4 flex gap-4">
+            <div class="w-24 h-24 shrink-0 rounded-xl overflow-hidden bg-gradient-to-br from-pink-50 to-purple-50 flex items-center justify-center">
+              @if (!string.IsNullOrEmpty(item.ImageUrl))
+              {
+                <img src="@item.ImageUrl" alt="@item.ProductName" class="w-full h-full object-cover" />
+              }
+              else
+              {
+                <span class="text-4xl"></span>
+              }
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <a asp-area="" asp-controller="Product" asp-action="Detail" asp-route-id="@item.ProductId" class="font-semibold leading-snug hover:text-brand-green">@item.ProductName</a>
+                  @if (item.CouponApplied)
+                  {
+                    <span class="ml-2 inline-block align-middle bg-pink-100 text-brand-pink text-[10px] font-bold px-2 py-0.5 rounded-full">Indirimli</span>
+                  }
+                  <p class="text-xs text-gray-500 mt-1">Birim: @item.UnitPrice.ToString("N2") TL</p>
+                  @if (item.AvailableCoupons.Any())
+                  {
+                    <div class="mt-2 flex flex-wrap items-center gap-1.5">
+                      <span class="text-[11px] font-semibold text-gray-500">Kuponlar:</span>
+                      @foreach (var coupon in item.AvailableCoupons)
+                      {
+                        <span class="inline-flex items-center gap-1 rounded-full border border-pink-100 bg-pink-50 px-2 py-0.5 text-[11px] font-bold text-brand-pink">
+                          @coupon.Code (%@coupon.DiscountPercentage)
+                        </span>
+                      }
+                    </div>
+                  }
+                </div>
+                <form asp-area="" asp-controller="Cart" asp-action="Remove" method="post">
+                  <input type="hidden" name="productId" value="@item.ProductId" />
+                  <button type="submit" class="text-gray-300 hover:text-brand-pink shrink-0" title="Kaldir"><i class="fa-solid fa-trash-can"></i></button>
+                </form>
+              </div>
+
+              <div class="flex items-end justify-between mt-3">
+                <!-- Adet -->
+                <div class="flex items-center border border-gray-200 rounded-full overflow-hidden">
+                  <form asp-area="" asp-controller="Cart" asp-action="Decrease" method="post">
+                    <input type="hidden" name="productId" value="@item.ProductId" />
+                    <button type="submit" class="w-8 h-8 flex items-center justify-center text-gray-500 hover:bg-gray-50"><i class="fa-solid fa-minus text-xs"></i></button>
+                  </form>
+                  <span class="w-8 text-center text-sm font-bold">@item.Quantity</span>
+                  <form asp-area="" asp-controller="Cart" asp-action="Increase" method="post">
+                    <input type="hidden" name="productId" value="@item.ProductId" />
+                    <button type="submit" class="w-8 h-8 flex items-center justify-center text-gray-500 hover:bg-gray-50"><i class="fa-solid fa-plus text-xs"></i></button>
+                  </form>
+                </div>
+                <!-- Satir tutari -->
+                <div class="text-right">
+                  @if (item.LineDiscount > 0)
+                  {
+                    <span class="text-xs text-gray-400 line-through block">@item.LineTotal.ToString("N2") TL</span>
+                    <span class="font-extrabold text-brand-green">@((item.LineTotal - item.LineDiscount).ToString("N2")) TL</span>
+                  }
+                  else
+                  {
+                    <span class="font-extrabold text-brand-green">@item.LineTotal.ToString("N2") TL</span>
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- SAG: kupon + ozet + adres -->
+      <div class="flex flex-col gap-4 lg:sticky lg:top-4">
+
+        <!-- Kupon -->
+        <div class="bg-white rounded-2xl border border-gray-100 p-5">
+          <h3 class="font-extrabold mb-3 flex items-center gap-2"><i class="fa-solid fa-ticket text-brand-pink"></i> Indirim Kuponu</h3>
+          @if (!string.IsNullOrEmpty(Model.AppliedCouponCode))
+          {
+            <div class="flex items-center justify-between bg-green-50 border border-green-200 rounded-xl px-3 py-2.5">
+              <span class="text-sm font-bold text-brand-green"><i class="fa-solid fa-check mr-1"></i>@Model.AppliedCouponCode (%@Model.CouponPercentage) uygulandi</span>
+              <form asp-area="" asp-controller="Cart" asp-action="RemoveCoupon" method="post">
+                <button type="submit" class="text-xs font-semibold text-brand-pink hover:underline">Kaldir</button>
+              </form>
+            </div>
+          }
+          else
+          {
+            <form asp-area="" asp-controller="Cart" asp-action="ApplyCoupon" method="post" class="flex gap-2">
+              <input name="code" type="text" placeholder="Kupon kodu" class="flex-1 border border-gray-200 rounded-xl py-2.5 px-3 text-sm uppercase placeholder:normal-case focus:outline-none focus:border-brand-green" />
+              <button type="submit" class="bg-brand-green hover:bg-brand-greenDark text-white text-sm font-bold rounded-xl px-4 transition">Uygula</button>
+            </form>
+          }
+        </div>
+
+        <!-- Ozet -->
+        <div class="bg-white rounded-2xl border border-gray-100 p-5">
+          <h3 class="font-extrabold mb-4">Siparis Ozeti</h3>
+          <dl class="text-sm flex flex-col gap-2">
+            <div class="flex justify-between"><dt class="text-gray-500">Ara Toplam</dt><dd class="font-semibold">@Model.Subtotal.ToString("N2") TL</dd></div>
+            @if (Model.Discount > 0)
+            {
+              <div class="flex justify-between"><dt class="text-gray-500">Kupon Indirimi</dt><dd class="font-semibold text-brand-pink">- @Model.Discount.ToString("N2") TL</dd></div>
+            }
+            <div class="border-t border-dashed border-gray-200 my-1"></div>
+            <div class="flex justify-between items-center"><dt class="font-extrabold text-base">Toplam</dt><dd class="font-extrabold text-xl text-brand-green">@Model.Total.ToString("N2") TL</dd></div>
+          </dl>
+        </div>
+
+        <!-- Teslimat bilgileri -->
+        <div class="bg-white rounded-2xl border border-gray-100 p-5">
+          <h3 class="font-extrabold mb-3 flex items-center gap-2"><i class="fa-solid fa-location-dot text-brand-green"></i> Teslimat Bilgileri</h3>
+          <form asp-area="" asp-controller="Order" asp-action="Create" method="post" class="flex flex-col gap-3">
+            <input name="CustomerName" type="text" placeholder="Ad soyad" required maxlength="150" class="w-full border border-gray-200 rounded-xl py-2.5 px-3 text-sm focus:outline-none focus:border-brand-green focus:ring-1 focus:ring-brand-green" />
+            <input name="CustomerPhone" type="tel" placeholder="Telefon" required maxlength="20" class="w-full border border-gray-200 rounded-xl py-2.5 px-3 text-sm focus:outline-none focus:border-brand-green focus:ring-1 focus:ring-brand-green" />
+            <textarea name="ShippingAddress" rows="3" placeholder="Mahalle, sokak, kapi no, ilce / il..." required maxlength="500" class="w-full border border-gray-200 rounded-xl py-2.5 px-3 text-sm resize-none focus:outline-none focus:border-brand-green focus:ring-1 focus:ring-brand-green"></textarea>
+
+            <button type="submit" class="w-full mt-1 bg-brand-green hover:bg-brand-greenDark text-white font-bold rounded-xl py-3.5 flex items-center justify-center gap-2 transition">
+              <i class="fa-solid fa-bag-shopping"></i> Siparisi Tamamla
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  }
+</main>

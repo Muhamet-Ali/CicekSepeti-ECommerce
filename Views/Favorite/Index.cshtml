@@ -1,0 +1,40 @@
+@model List<CicekSepeti.DTOs.Product.ProductListDto>
+@{
+    ViewData["Title"] = "Favorilerim";
+}
+
+<main class="max-w-7xl mx-auto px-4 py-8">
+  <div class="mb-6">
+    <nav class="text-xs text-gray-500 flex items-center gap-2 mb-2">
+      <a asp-area="" asp-controller="Home" asp-action="Index" class="hover:text-brand-green">Ana Sayfa</a>
+      <span>/</span>
+      <span class="text-gray-800 font-semibold">Favorilerim</span>
+    </nav>
+    <h1 class="text-2xl sm:text-3xl font-extrabold">
+      Favorilerim
+      <span class="text-gray-400 font-bold text-lg">(@Model.Count urun)</span>
+    </h1>
+  </div>
+
+  @if (!Model.Any())
+  {
+    <div class="bg-white rounded-xl border border-gray-100 p-10 text-center">
+      <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-pink-50 text-brand-pink flex items-center justify-center">
+        <i class="fa-regular fa-heart text-2xl"></i>
+      </div>
+      <p class="text-gray-700 font-semibold mb-2">Henuz favori urununuz yok.</p>
+      <a asp-area="" asp-controller="Product" asp-action="Index" class="inline-flex items-center justify-center bg-brand-green hover:bg-brand-greenDark text-white text-sm font-semibold rounded-full px-5 py-2.5 transition">
+        Urunlere Git
+      </a>
+    </div>
+  }
+  else
+  {
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      @foreach (var p in Model)
+      {
+        @await Html.PartialAsync("_ProductCard", p)
+      }
+    </div>
+  }
+</main>

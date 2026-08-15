@@ -1,0 +1,39 @@
+@model CicekSepeti.DTOs.Coupon.CouponDetailDto
+@{
+    ViewData["Title"] = "Kupon Sil";
+}
+
+<div class="max-w-xl">
+    <div class="flex items-center justify-between mb-6">
+        <h2 class="text-xl font-bold text-gray-800">Kupon Sil</h2>
+        <a asp-action="Index" class="text-sm text-gray-500 hover:text-gray-800">Geri - Listeye don</a>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+        <div class="mb-5 rounded-lg bg-red-50 border border-red-200 text-red-800 px-4 py-3 text-sm">
+            Bu kuponu silmek istedigine emin misin? Bu islem geri alinamaz.
+        </div>
+
+        <div class="space-y-3 mb-6">
+            <div>
+                <span class="block text-xs text-gray-400 uppercase">Kod</span>
+                <span class="text-gray-800 font-medium">@Model.Code</span>
+            </div>
+            <div>
+                <span class="block text-xs text-gray-400 uppercase">Indirim Yuzdesi</span>
+                <span class="text-gray-700">%@Model.DiscountPercentage</span>
+            </div>
+        </div>
+
+        <form asp-action="Delete" method="post">
+            <input type="hidden" name="id" value="@Model.Id" />
+            <div class="flex items-center gap-3">
+                <button type="submit"
+                        class="bg-red-600 hover:bg-red-700 text-white font-semibold px-5 py-2.5 rounded-lg transition">
+                    Evet, Sil
+                </button>
+                <a asp-action="Index" class="text-sm text-gray-500 hover:text-gray-800">Iptal</a>
+            </div>
+        </form>
+    </div>
+</div>

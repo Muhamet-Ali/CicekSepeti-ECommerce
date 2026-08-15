@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kırmızı Güller Buketi — Çiçek Sepeti</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        fontFamily: { sans: ['"Nunito Sans"', 'system-ui', 'sans-serif'] },
+        colors: { brand: { green: '#16a34a', greenDark: '#15803d', pink: '#ec4899', purple: '#a855f7' } },
+      } },
+    };
+  </script>
+
+  <style>
+    body { font-family: 'Nunito Sans', system-ui, sans-serif; }
+    .logo-mark { position: relative; width: 34px; height: 34px; }
+    .logo-mark span { position: absolute; top: 50%; left: 50%; width: 16px; height: 16px; border-radius: 50% 50% 50% 0; transform-origin: 0 0; }
+    .logo-mark span:nth-child(1){background:#ec4899;transform:translate(-1px,-1px) rotate(0)}
+    .logo-mark span:nth-child(2){background:#a855f7;transform:translate(-1px,-1px) rotate(72deg)}
+    .logo-mark span:nth-child(3){background:#f59e0b;transform:translate(-1px,-1px) rotate(144deg)}
+    .logo-mark span:nth-child(4){background:#16a34a;transform:translate(-1px,-1px) rotate(216deg)}
+    .logo-mark span:nth-child(5){background:#3b82f6;transform:translate(-1px,-1px) rotate(288deg)}
+    .logo-mark::after { content:''; position:absolute; top:50%; left:50%; width:12px; height:12px; background:#fff; border-radius:50%; transform:translate(-50%,-50%); z-index:2; }
+    .ph-stripes { background-image: repeating-linear-gradient(45deg, rgba(0,0,0,.035) 0 10px, transparent 10px 20px); }
+    .no-scrollbar::-webkit-scrollbar { display:none; } .no-scrollbar { scrollbar-width:none; }
+  </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- ============ HEADER (Index ile aynı) ============ -->
+  <header class="bg-white shadow-sm sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center gap-4">
+      <a href="Index.html" class="flex items-center gap-2 shrink-0">
+        <span class="logo-mark"><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="text-xl font-extrabold leading-none"><span class="text-brand-pink">çiçek</span><span class="text-brand-green">sepeti</span></span>
+      </a>
+      <div class="flex-1 hidden md:block">
+        <div class="relative">
+          <input type="text" placeholder="Çiçek, hediye veya kategori ara..." class="w-full border border-gray-200 rounded-full py-2.5 pl-5 pr-12 text-sm focus:outline-none focus:border-brand-green focus:ring-1 focus:ring-brand-green" />
+          <button class="absolute right-1.5 top-1/2 -translate-y-1/2 bg-brand-green hover:bg-brand-greenDark text-white w-9 h-9 rounded-full flex items-center justify-center transition"><i class="fa-solid fa-magnifying-glass text-sm"></i></button>
+        </div>
+      </div>
+      <nav class="flex items-center gap-1 sm:gap-2 shrink-0">
+        <a href="#" class="flex flex-col items-center px-2.5 py-1 rounded-lg text-gray-600 hover:text-brand-pink hover:bg-pink-50 transition"><i class="fa-regular fa-heart text-lg"></i><span class="text-[11px] mt-0.5 hidden sm:block">Favorilerim</span></a>
+        <a href="#" class="flex flex-col items-center px-2.5 py-1 rounded-lg text-gray-600 hover:text-brand-green hover:bg-green-50 transition"><i class="fa-solid fa-box text-lg"></i><span class="text-[11px] mt-0.5 hidden sm:block">Siparişlerim</span></a>
+        <div class="relative group">
+          <button class="flex flex-col items-center px-2.5 py-1 rounded-lg text-gray-600 hover:text-brand-green hover:bg-green-50 transition"><i class="fa-regular fa-user text-lg"></i><span class="text-[11px] mt-0.5 hidden sm:block">Hesabım</span></button>
+          <div class="absolute right-0 top-full pt-2 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition">
+            <div class="bg-white rounded-xl shadow-xl border border-gray-100 p-3">
+              <p class="text-xs text-gray-400 mb-2 px-1">Hesabına giriş yap</p>
+              <a href="Giris.html" class="block bg-brand-green hover:bg-brand-greenDark text-white text-center text-sm font-semibold rounded-lg py-2 mb-2 transition">Giriş Yap</a>
+              <a href="Kayit.html" class="block border border-gray-200 hover:border-brand-green text-center text-sm font-semibold rounded-lg py-2 transition">Üye Ol</a>
+            </div>
+          </div>
+        </div>
+        <a href="#" class="ml-1 flex items-center gap-2 bg-brand-green hover:bg-brand-greenDark text-white px-3 sm:px-4 py-2.5 rounded-full font-semibold text-sm transition">
+          <span class="relative"><i class="fa-solid fa-cart-shopping"></i><span id="cart-count" class="absolute -top-2 -right-2 bg-brand-pink text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">3</span></span>
+          <span class="hidden sm:block">Sepetim</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============ BREADCRUMB ============ -->
+  <div class="max-w-7xl mx-auto px-4 pt-4">
+    <nav class="text-xs text-gray-500 flex items-center gap-2 flex-wrap">
+      <a href="Index.html" class="hover:text-brand-green">Ana Sayfa</a><span>/</span>
+      <a href="#" class="hover:text-brand-green">Güller</a><span>/</span>
+      <span class="text-gray-800 font-semibold">Kırmızı Güller Buketi</span>
+    </nav>
+  </div>
+
+  <!-- ============ ÜRÜN DETAY ============ -->
+  <main class="max-w-7xl mx-auto px-4 pt-5 pb-16">
+    <div class="grid lg:grid-cols-2 gap-8">
+
+      <!-- SOL: Görsel galeri -->
+      <div>
+        <div class="ph-stripes bg-gradient-to-br from-pink-50 to-purple-50 rounded-2xl aspect-square flex items-center justify-center relative overflow-hidden">
+          <span id="main-emoji" class="text-[140px] select-none">🌹</span>
+          <span class="absolute top-4 left-4 bg-brand-pink text-white text-xs font-bold px-3 py-1 rounded-full">Çok Satan</span>
+        </div>
+        <div class="grid grid-cols-4 gap-3 mt-3">
+          <button class="thumb ph-stripes bg-gradient-to-br from-pink-50 to-purple-50 rounded-xl aspect-square flex items-center justify-center text-3xl ring-2 ring-brand-green" data-emoji="🌹">🌹</button>
+          <button class="thumb ph-stripes bg-gradient-to-br from-pink-50 to-purple-50 rounded-xl aspect-square flex items-center justify-center text-3xl ring-2 ring-transparent hover:ring-gray-200" data-emoji="🌷">🌷</button>
+          <button class="thumb ph-stripes bg-gradient-to-br from-pink-50 to-purple-50 rounded-xl aspect-square flex items-center justify-center text-3xl ring-2 ring-transparent hover:ring-gray-200" data-emoji="💐">💐</button>
+          <button class="thumb ph-stripes bg-gradient-to-br from-pink-50 to-purple-50 rounded-xl aspect-square flex items-center justify-center text-3xl ring-2 ring-transparent hover:ring-gray-200" data-emoji="🎁">🎁</button>
+        </div>
+      </div>
+
+      <!-- SAĞ: Ürün bilgisi -->
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight mb-2">Kırmızı Güller Buketi (15 Adet)</h1>
+
+        <!-- Puan + favori sayısı -->
+        <div class="flex items-center gap-4 mb-4 text-sm">
+          <div class="flex items-center gap-1 text-amber-400">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+            <span class="text-gray-500 ml-1">4.7 (328 değerlendirme)</span>
+          </div>
+          <span class="text-gray-300">|</span>
+          <span class="text-gray-500"><i class="fa-solid fa-heart text-brand-pink"></i> <span id="fav-count">1.245</span> favori</span>
+        </div>
+
+        <!-- Açıklama -->
+        <p class="text-gray-600 text-sm leading-relaxed mb-5">
+          Sevdiklerinize aşkınızı anlatmanın en zarif yolu. Özenle seçilmiş 15 adet ithal kırmızı gül,
+          el yapımı şık bir buket halinde sunulur. Tazeliği günlerce korunacak şekilde hazırlanır ve
+          ücretsiz hediye notuyla birlikte gönderilir.
+        </p>
+
+        <!-- Fiyat -->
+        <div class="flex items-end gap-3 mb-5">
+          <span class="text-3xl font-extrabold text-brand-green">549,90 TL</span>
+          <span class="text-lg text-gray-400 line-through mb-0.5">699,90 TL</span>
+          <span class="bg-pink-100 text-brand-pink text-xs font-bold px-2 py-1 rounded-md mb-1">%21 İNDİRİM</span>
+        </div>
+
+        <!-- Kupon bandı -->
+        <div class="flex items-center gap-3 bg-gradient-to-r from-purple-50 to-pink-50 border border-pink-100 rounded-xl p-3 mb-5">
+          <span class="w-10 h-10 shrink-0 bg-brand-pink/10 text-brand-pink rounded-lg flex items-center justify-center text-lg"><i class="fa-solid fa-ticket"></i></span>
+          <div class="text-sm">
+            <p class="font-bold text-gray-800">Sepette <span class="text-brand-pink">YENİ50</span> kuponuyla 50 TL indirim!</p>
+            <p class="text-xs text-gray-500">İlk siparişine özel — sepette otomatik uygulanır.</p>
+          </div>
+        </div>
+
+        <!-- Adet + aksiyonlar -->
+        <div class="flex flex-wrap items-center gap-3 mb-6">
+          <div class="flex items-center border border-gray-200 rounded-full overflow-hidden">
+            <button id="qty-dec" class="w-11 h-11 flex items-center justify-center text-gray-500 hover:bg-gray-50 transition"><i class="fa-solid fa-minus text-sm"></i></button>
+            <span id="qty" class="w-10 text-center font-bold">1</span>
+            <button id="qty-inc" class="w-11 h-11 flex items-center justify-center text-gray-500 hover:bg-gray-50 transition"><i class="fa-solid fa-plus text-sm"></i></button>
+          </div>
+
+          <button id="add-cart" class="flex-1 min-w-[180px] bg-brand-green hover:bg-brand-greenDark text-white font-bold rounded-full py-3.5 flex items-center justify-center gap-2 transition">
+            <i class="fa-solid fa-cart-plus"></i> Sepete Ekle
+          </button>
+
+          <button id="add-fav" class="w-12 h-12 shrink-0 border border-gray-200 rounded-full flex items-center justify-center text-gray-400 hover:text-brand-pink hover:border-brand-pink transition" title="Favorilere ekle">
+            <i class="fa-regular fa-heart text-lg"></i>
+          </button>
+        </div>
+
+        <!-- Sabit/fake özellikler -->
+        <div class="grid grid-cols-2 gap-3 mb-6">
+          <div class="flex items-center gap-3 bg-white border border-gray-100 rounded-xl p-3">
+            <span class="w-9 h-9 bg-green-50 text-brand-green rounded-lg flex items-center justify-center"><i class="fa-solid fa-truck-fast"></i></span>
+            <div class="text-xs"><p class="font-bold text-gray-800">Aynı Gün Teslimat</p><p class="text-gray-500">14:00'a kadar verilen siparişler</p></div>
+          </div>
+          <div class="flex items-center gap-3 bg-white border border-gray-100 rounded-xl p-3">
+            <span class="w-9 h-9 bg-pink-50 text-brand-pink rounded-lg flex items-center justify-center"><i class="fa-solid fa-leaf"></i></span>
+            <div class="text-xs"><p class="font-bold text-gray-800">Tazelik Garantisi</p><p class="text-gray-500">7 gün canlılık güvencesi</p></div>
+          </div>
+          <div class="flex items-center gap-3 bg-white border border-gray-100 rounded-xl p-3">
+            <span class="w-9 h-9 bg-purple-50 text-brand-purple rounded-lg flex items-center justify-center"><i class="fa-solid fa-gift"></i></span>
+            <div class="text-xs"><p class="font-bold text-gray-800">Ücretsiz Hediye Notu</p><p class="text-gray-500">Mesajınızı biz ileteliyoruz</p></div>
+          </div>
+          <div class="flex items-center gap-3 bg-white border border-gray-100 rounded-xl p-3">
+            <span class="w-9 h-9 bg-amber-50 text-amber-500 rounded-lg flex items-center justify-center"><i class="fa-solid fa-shield-halved"></i></span>
+            <div class="text-xs"><p class="font-bold text-gray-800">Güvenli Ödeme</p><p class="text-gray-500">256-bit SSL korumalı</p></div>
+          </div>
+        </div>
+
+        <!-- Ürün özellikleri (sabit) -->
+        <div class="border-t border-gray-100 pt-5">
+          <h3 class="font-extrabold mb-3">Ürün Özellikleri</h3>
+          <dl class="grid grid-cols-1 sm:grid-cols-2 gap-y-2 gap-x-6 text-sm">
+            <div class="flex justify-between border-b border-dashed border-gray-100 py-1"><dt class="text-gray-500">Çiçek Türü</dt><dd class="font-semibold">Kırmızı Gül</dd></div>
+            <div class="flex justify-between border-b border-dashed border-gray-100 py-1"><dt class="text-gray-500">Adet</dt><dd class="font-semibold">15 Dal</dd></div>
+            <div class="flex justify-between border-b border-dashed border-gray-100 py-1"><dt class="text-gray-500">Sunum</dt><dd class="font-semibold">El Yapımı Buket</dd></div>
+            <div class="flex justify-between border-b border-dashed border-gray-100 py-1"><dt class="text-gray-500">Boyut</dt><dd class="font-semibold">Orta (≈45 cm)</dd></div>
+            <div class="flex justify-between border-b border-dashed border-gray-100 py-1"><dt class="text-gray-500">Tazelik</dt><dd class="font-semibold">İthal / Günlük</dd></div>
+            <div class="flex justify-between border-b border-dashed border-gray-100 py-1"><dt class="text-gray-500">Hediye Notu</dt><dd class="font-semibold text-brand-green">Ücretsiz</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-sm font-semibold px-5 py-3 rounded-full shadow-lg opacity-0 translate-y-3 pointer-events-none transition-all z-50">
+    <i class="fa-solid fa-check-circle text-brand-green mr-1"></i> <span id="toast-msg">Sepete eklendi</span>
+  </div>
+
+  <script>
+    const $ = (s) => document.querySelector(s);
+
+    // Galeri thumbnail seçimi
+    document.querySelectorAll('.thumb').forEach((t) => {
+      t.addEventListener('click', () => {
+        document.querySelectorAll('.thumb').forEach((x) => x.classList.replace('ring-brand-green','ring-transparent'));
+        t.classList.replace('ring-transparent','ring-brand-green');
+        $('#main-emoji').textContent = t.dataset.emoji;
+      });
+    });
+
+    // Adet
+    let qty = 1;
+    $('#qty-inc').onclick = () => { qty++; $('#qty').textContent = qty; };
+    $('#qty-dec').onclick = () => { if (qty > 1) { qty--; $('#qty').textContent = qty; } };
+
+    // Toast
+    let toastTimer;
+    function toast(msg) {
+      $('#toast-msg').textContent = msg;
+      const el = $('#toast');
+      el.classList.remove('opacity-0','translate-y-3');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('opacity-0','translate-y-3'), 2000);
+    }
+
+    // Sepete ekle
+    $('#add-cart').onclick = () => {
+      const c = $('#cart-count');
+      c.textContent = (parseInt(c.textContent, 10) || 0) + qty;
+      toast(qty + ' ürün sepete eklendi');
+    };
+
+    // Favorilere ekle (sayıyı artırır/azaltır)
+    let faved = false;
+    const favBase = 1245;
+    $('#add-fav').onclick = function () {
+      faved = !faved;
+      const icon = this.querySelector('i');
+      icon.classList.toggle('fa-solid', faved);
+      icon.classList.toggle('fa-regular', !faved);
+      this.classList.toggle('text-brand-pink', faved);
+      this.classList.toggle('border-brand-pink', faved);
+      $('#fav-count').textContent = (favBase + (faved ? 1 : 0)).toLocaleString('tr-TR');
+      toast(faved ? 'Favorilere eklendi' : 'Favorilerden çıkarıldı');
+    };
+  </script>
+</body>
+</html>

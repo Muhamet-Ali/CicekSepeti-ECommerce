@@ -1,0 +1,50 @@
+@model CicekSepeti.DTOs.Product.ProductListDto
+@{
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
+    var favoriteButtonClass = Model.IsFavorite ? "text-brand-pink" : "text-gray-400";
+    var favoriteIconClass = Model.IsFavorite ? "fa-solid" : "fa-regular";
+}
+
+<article class="group bg-white rounded-2xl border border-gray-100 hover:shadow-lg overflow-hidden transition flex flex-col">
+  <div class="relative">
+    <a asp-area="" asp-controller="Product" asp-action="Detail" asp-route-id="@Model.Id" class="block">
+      @if (!string.IsNullOrEmpty(Model.ImageUrl))
+      {
+        <img src="@Model.ImageUrl" alt="@Model.Name" class="aspect-square w-full object-cover" />
+      }
+      else
+      {
+        <div class="ph-stripes aspect-square bg-gradient-to-br from-pink-50 to-purple-50 flex items-center justify-center">
+          <span class="text-6xl opacity-80 group-hover:scale-110 transition"></span>
+        </div>
+      }
+    </a>
+
+    <form asp-area="" asp-controller="Favorite" asp-action="Toggle" asp-route-productId="@Model.Id" method="post" class="absolute top-3 right-3">
+      <input type="hidden" name="returnUrl" value="@returnUrl" />
+      <button type="submit"
+              class="fav-btn w-9 h-9 bg-white/90 backdrop-blur rounded-full flex items-center justify-center @favoriteButtonClass hover:text-brand-pink shadow-sm transition"
+              title="Favorilere ekle">
+        <i class="@favoriteIconClass fa-heart"></i>
+      </button>
+    </form>
+  </div>
+
+  <div class="p-3 flex flex-col flex-1">
+    <a asp-area="" asp-controller="Product" asp-action="Detail" asp-route-id="@Model.Id"
+       class="text-sm font-semibold text-gray-800 leading-snug mb-1 line-clamp-2 min-h-[2.5rem] hover:text-brand-green transition">
+      @Model.Name
+    </a>
+    <div class="mt-auto pt-2">
+      <p class="text-lg font-extrabold text-brand-green mb-2">@Model.Price.ToString("N2") TL</p>
+      <form asp-area="" asp-controller="Cart" asp-action="AddToCart" method="post">
+        <input type="hidden" name="productId" value="@Model.Id" />
+        <input type="hidden" name="quantity" value="1" />
+        <button type="submit" @(Model.Stock <= 0 ? "disabled" : "")
+                class="w-full bg-brand-green hover:bg-brand-greenDark text-white text-sm font-semibold rounded-full py-2.5 flex items-center justify-center gap-2 transition disabled:opacity-50 disabled:cursor-not-allowed">
+          <i class="fa-solid fa-cart-plus"></i> Sepete Ekle
+        </button>
+      </form>
+    </div>
+  </div>
+</article>

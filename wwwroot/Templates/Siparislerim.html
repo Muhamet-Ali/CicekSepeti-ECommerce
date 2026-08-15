@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siparişlerim — Çiçek Sepeti</title>
+
+  <!-- Bunlar layout'unda zaten var; sadece önizleme için burada -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = { theme: { extend: {
+      fontFamily: { sans: ['"Nunito Sans"', 'system-ui', 'sans-serif'] },
+      colors: { brand: { green: '#16a34a', greenDark: '#15803d', pink: '#ec4899', purple: '#a855f7' } },
+    } } };
+  </script>
+  <style>
+    body { font-family: 'Nunito Sans', system-ui, sans-serif; }
+    .ph-stripes { background-image: repeating-linear-gradient(45deg, rgba(0,0,0,.035) 0 8px, transparent 8px 16px); }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+<!-- ===================== BURADAN KOPYALA (layout içine) ===================== -->
+<main class="max-w-5xl mx-auto px-4 py-8">
+
+  <!-- Başlık -->
+  <div class="mb-6">
+    <nav class="text-xs text-gray-500 flex items-center gap-2 mb-2">
+      <a href="Index.html" class="hover:text-brand-green">Ana Sayfa</a><span>/</span>
+      <span class="text-gray-800 font-semibold">Siparişlerim</span>
+    </nav>
+    <h1 class="text-2xl sm:text-3xl font-extrabold">Siparişlerim</h1>
+  </div>
+
+  <!-- Filtre sekmeleri -->
+  <div class="flex items-center gap-2 overflow-x-auto pb-1 mb-6 text-sm font-semibold">
+    <button data-filter="all" class="filter-tab px-4 py-2 rounded-full bg-brand-green text-white whitespace-nowrap transition">Tümü</button>
+    <button data-filter="hazirlaniyor" class="filter-tab px-4 py-2 rounded-full bg-white border border-gray-200 text-gray-600 hover:border-brand-green whitespace-nowrap transition">Hazırlanıyor</button>
+    <button data-filter="yolda" class="filter-tab px-4 py-2 rounded-full bg-white border border-gray-200 text-gray-600 hover:border-brand-green whitespace-nowrap transition">Yolda</button>
+    <button data-filter="teslim" class="filter-tab px-4 py-2 rounded-full bg-white border border-gray-200 text-gray-600 hover:border-brand-green whitespace-nowrap transition">Teslim Edildi</button>
+    <button data-filter="iptal" class="filter-tab px-4 py-2 rounded-full bg-white border border-gray-200 text-gray-600 hover:border-brand-green whitespace-nowrap transition">İptal</button>
+  </div>
+
+  <!-- Sipariş listesi (DB: @Model.Orders) -->
+  <div id="orders" class="flex flex-col gap-4"></div>
+
+  <!-- Boş durum -->
+  <div id="empty" class="hidden text-center py-16">
+    <div class="text-5xl mb-3">🪻</div>
+    <p class="font-bold text-lg mb-1">Bu filtrede sipariş yok</p>
+    <p class="text-sm text-gray-500">Farklı bir sekme seçmeyi dene.</p>
+  </div>
+</main>
+<!-- ===================== KOPYALAMA SONU ===================== -->
+
+<script>
+  // ASP.NET'te bu liste @Model.Orders olacak.
+  const orders = [
+    { no: 'CS-2026-104872', date: '28 Mayıs 2026', status: 'hazirlaniyor', total: 549.90,
+      items: [{ name: 'Kırmızı Güller Buketi (15 Adet)', qty: 1, emoji: '🌹' }] },
+    { no: 'CS-2026-103551', date: '21 Mayıs 2026', status: 'yolda', total: 738.00,
+      items: [{ name: 'Beyaz Orkide (Çift Dal)', qty: 1, emoji: '🌸' }, { name: 'Lüks Çikolata Kutusu', qty: 1, emoji: '🍫' }] },
+    { no: 'CS-2026-101240', date: '09 Mayıs 2026', status: 'teslim', total: 389.00,
+      items: [{ name: 'Pastel Mevsim Çiçekleri', qty: 1, emoji: '🌷' }] },
+    { no: 'CS-2026-099817', date: '24 Nisan 2026', status: 'teslim', total: 949.80,
+      items: [{ name: 'Renkli Lale Buketi', qty: 2, emoji: '🌷' }, { name: 'Sukulent Teraryum', qty: 1, emoji: '🪴' }] },
+    { no: 'CS-2026-097002', date: '12 Nisan 2026', status: 'iptal', total: 319.90,
+      items: [{ name: 'Sukulent Teraryum Bahçesi', qty: 1, emoji: '🪴' }] },
+  ];
+
+  const STATUS = {
+    hazirlaniyor: { label: 'Hazırlanıyor', cls: 'bg-amber-50 text-amber-600', icon: 'fa-box-open' },
+    yolda:        { label: 'Yolda',        cls: 'bg-blue-50 text-blue-600',  icon: 'fa-truck-fast' },
+    teslim:       { label: 'Teslim Edildi', cls: 'bg-green-50 text-brand-green', icon: 'fa-circle-check' },
+    iptal:        { label: 'İptal Edildi', cls: 'bg-gray-100 text-gray-500',  icon: 'fa-circle-xmark' },
+  };
+
+  const fmtTL = (n) => new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 2 }).format(n) + ' TL';
+
+  function render(filter) {
+    const list = filter === 'all' ? orders : orders.filter((o) => o.status === filter);
+    const box = document.getElementById('orders');
+    document.getElementById('empty').classList.toggle('hidden', list.length > 0);
+
+    box.innerHTML = list.map((o) => {
+      const s = STATUS[o.status];
+      const thumbs = o.items.map((it) => `
+        <div class="flex items-center gap-3">
+          <div class="ph-stripes w-14 h-14 rounded-xl bg-gradient-to-br from-pink-50 to-purple-50 flex items-center justify-center text-2xl shrink-0">${it.emoji}</div>
+          <div class="text-sm">
+            <p class="font-semibold leading-tight">${it.name}</p>
+            <p class="text-gray-500 text-xs">${it.qty} adet</p>
+          </div>
+        </div>`).join('');
+
+      return `
+      <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden">
+        <!-- Üst bilgi -->
+        <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3 bg-gray-50/70 border-b border-gray-100">
+          <div class="flex items-center gap-4 text-sm">
+            <div><span class="text-gray-400 text-xs block">Sipariş No</span><span class="font-bold">${o.no}</span></div>
+            <div><span class="text-gray-400 text-xs block">Tarih</span><span class="font-semibold">${o.date}</span></div>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full ${s.cls}">
+            <i class="fa-solid ${s.icon}"></i> ${s.label}
+          </span>
+        </div>
+
+        <!-- Ürünler -->
+        <div class="px-5 py-4 flex flex-col gap-3">${thumbs}</div>
+
+        <!-- Alt: toplam + aksiyonlar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3 border-t border-gray-100">
+          <div class="text-sm"><span class="text-gray-500">Toplam:</span> <span class="font-extrabold text-brand-green text-base">${fmtTL(o.total)}</span></div>
+          <div class="flex items-center gap-2">
+            <a href="#" class="text-sm font-semibold border border-gray-200 hover:border-brand-green rounded-full px-4 py-2 transition">Detay</a>
+            <a href="#" class="text-sm font-semibold border border-gray-200 hover:border-brand-green rounded-full px-4 py-2 transition hidden sm:inline-block">Fatura</a>
+            <a href="Index.html" class="text-sm font-semibold bg-brand-green hover:bg-brand-greenDark text-white rounded-full px-4 py-2 transition">Tekrar Sipariş Ver</a>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  document.querySelectorAll('.filter-tab').forEach((tab) => tab.onclick = () => {
+    document.querySelectorAll('.filter-tab').forEach((t) => {
+      t.classList.remove('bg-brand-green', 'text-white');
+      t.classList.add('bg-white', 'border', 'border-gray-200', 'text-gray-600');
+    });
+    tab.classList.add('bg-brand-green', 'text-white');
+    tab.classList.remove('bg-white', 'border', 'border-gray-200', 'text-gray-600');
+    render(tab.dataset.filter);
+  });
+
+  render('all');
+</script>
+</body>
+</html>

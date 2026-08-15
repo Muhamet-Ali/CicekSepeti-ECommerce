@@ -1,0 +1,91 @@
+@model CicekSepeti.DTOs.Product.ProductUpdateDto
+@{
+    ViewData["Title"] = "Urun Duzenle";
+}
+
+<div class="max-w-2xl">
+    <div class="flex items-center justify-between mb-6">
+        <h2 class="text-xl font-bold text-gray-800">Urun Duzenle</h2>
+        <a asp-action="Index" class="text-sm text-gray-500 hover:text-gray-800">Geri - Listeye don</a>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+        <form asp-action="Edit" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="mb-4 text-sm text-red-600"></div>
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="ExistingImageUrl" />
+
+            <div class="mb-4">
+                <label asp-for="Name" class="block text-sm font-medium text-gray-700 mb-1"></label>
+                <input asp-for="Name"
+                       class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-pink-500 outline-none" />
+                <span asp-validation-for="Name" class="text-xs text-red-600"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Description" class="block text-sm font-medium text-gray-700 mb-1"></label>
+                <textarea asp-for="Description" rows="3"
+                          class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-pink-500 outline-none"></textarea>
+                <span asp-validation-for="Description" class="text-xs text-red-600"></span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+                <div>
+                    <label asp-for="Price" class="block text-sm font-medium text-gray-700 mb-1"></label>
+                    <input asp-for="Price" type="number" step="0.01"
+                           class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-pink-500 outline-none" />
+                    <span asp-validation-for="Price" class="text-xs text-red-600"></span>
+                </div>
+                <div>
+                    <label asp-for="Stock" class="block text-sm font-medium text-gray-700 mb-1"></label>
+                    <input asp-for="Stock" type="number"
+                           class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-pink-500 outline-none" />
+                    <span asp-validation-for="Stock" class="text-xs text-red-600"></span>
+                </div>
+                <div>
+                    <label asp-for="CategoryId" class="block text-sm font-medium text-gray-700 mb-1"></label>
+                    <select asp-for="CategoryId" asp-items="ViewBag.Categories"
+                            class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-pink-500 outline-none bg-white">
+                        <option value="">-- Kategori seciniz --</option>
+                    </select>
+                    <span asp-validation-for="CategoryId" class="text-xs text-red-600"></span>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-sm font-medium text-gray-700 mb-1">Mevcut Gorsel</label>
+                @if (!string.IsNullOrEmpty(Model.ExistingImageUrl))
+                {
+                    <img src="@Model.ExistingImageUrl" alt="@Model.Name" class="w-24 h-24 object-cover rounded-lg border border-gray-200 mb-2" />
+                }
+                else
+                {
+                    <p class="text-xs text-gray-400 mb-2">Gorsel yok.</p>
+                }
+
+                <label asp-for="ImageFile" class="block text-sm font-medium text-gray-700 mb-1"></label>
+                <input asp-for="ImageFile" type="file" accept="image/*"
+                       class="w-full text-sm text-gray-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-pink-50 file:text-pink-700 hover:file:bg-pink-100" />
+                <span asp-validation-for="ImageFile" class="text-xs text-red-600"></span>
+                <p class="text-xs text-gray-400 mt-1">Yeni gorsel secmezsen mevcut gorsel korunur. (jpg, jpeg, png, webp - en fazla 5 MB)</p>
+            </div>
+
+            <div class="mb-6 flex items-center gap-2">
+                <input asp-for="IsActive" class="h-4 w-4 text-pink-600 rounded border-gray-300" />
+                <label asp-for="IsActive" class="text-sm text-gray-700"></label>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <button type="submit"
+                        class="bg-pink-600 hover:bg-pink-700 text-white font-semibold px-5 py-2.5 rounded-lg transition">
+                    Guncelle
+                </button>
+                <a asp-action="Index" class="text-sm text-gray-500 hover:text-gray-800">Iptal</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

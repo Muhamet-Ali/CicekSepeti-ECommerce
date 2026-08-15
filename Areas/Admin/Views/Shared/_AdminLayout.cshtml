@@ -1,0 +1,122 @@
+@{
+    var isAuth = User?.Identity?.IsAuthenticated ?? false;
+    var userName = User?.Identity?.Name ?? "Admin";
+
+    string NavClass(string controller)
+    {
+        var current = ViewContext.RouteData.Values["controller"]?.ToString();
+        var baseCls = "flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition";
+        return current == controller
+            ? $"{baseCls} bg-pink-600 text-white"
+            : $"{baseCls} text-gray-300 hover:bg-gray-700 hover:text-white";
+    }
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Admin | CicekSepeti</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+<body class="bg-gray-100 min-h-screen">
+    @if (isAuth)
+    {
+        <div class="flex min-h-screen">
+            <!-- Sidebar -->
+            <aside class="w-64 bg-gray-800 text-white flex flex-col">
+                <div class="px-6 py-5 border-b border-gray-700">
+                    <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="flex items-center gap-3 text-xl font-bold text-pink-400">
+                        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-pink-600 text-white shadow-sm">
+                            <i class="fa-solid fa-seedling"></i>
+                        </span>
+                        <span>CicekSepeti</span>
+                    </a>
+                    <p class="text-xs text-gray-400 mt-1">Yonetim Paneli</p>
+                </div>
+                <nav class="flex-1 px-3 py-4 space-y-1">
+                    <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="@NavClass("Dashboard")">
+                        <i class="fa-solid fa-gauge-high w-5 text-center"></i>
+                        <span>Gosterge Paneli</span>
+                    </a>
+                    <a asp-area="Admin" asp-controller="Category" asp-action="Index" class="@NavClass("Category")">
+                        <i class="fa-solid fa-layer-group w-5 text-center"></i>
+                        <span>Kategoriler</span>
+                    </a>
+                    <a asp-area="Admin" asp-controller="Product" asp-action="Index" class="@NavClass("Product")">
+                        <i class="fa-solid fa-box-open w-5 text-center"></i>
+                        <span>Urunler</span>
+                    </a>
+                    <a asp-area="Admin" asp-controller="Order" asp-action="Index" class="@NavClass("Order")">
+                        <i class="fa-solid fa-truck-fast w-5 text-center"></i>
+                        <span>Siparisler</span>
+                    </a>
+                    <a asp-area="Admin" asp-controller="Coupon" asp-action="Index" class="@NavClass("Coupon")">
+                        <i class="fa-solid fa-ticket w-5 text-center"></i>
+                        <span>Kuponlar</span>
+                    </a>
+                    <a asp-area="Admin" asp-controller="User" asp-action="Index" class="@NavClass("User")">
+                        <i class="fa-solid fa-users w-5 text-center"></i>
+                        <span>Kullanicilar</span>
+                    </a>
+                </nav>
+                <div class="px-3 py-4 border-t border-gray-700">
+                    <a asp-area="" asp-controller="Home" asp-action="Index" class="flex items-center gap-3 px-4 py-2 rounded-lg text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition">
+                        <i class="fa-solid fa-arrow-left w-5 text-center"></i>
+                        <span>Geri - Siteye don</span>
+                    </a>
+                </div>
+            </aside>
+
+            <!-- Ana icerik -->
+            <div class="flex-1 flex flex-col">
+                <header class="bg-white shadow-sm">
+                    <div class="flex items-center justify-between px-8 py-4">
+                        <h1 class="flex items-center gap-2 text-lg font-semibold text-gray-800">
+                            <i class="fa-solid fa-circle-dot text-pink-500 text-sm"></i>
+                            <span>@ViewData["Title"]</span>
+                        </h1>
+                        <div class="flex items-center gap-4">
+                            <span class="inline-flex items-center gap-2 text-sm text-gray-600">
+                                <i class="fa-regular fa-user text-gray-400"></i>
+                                <span>@userName</span>
+                            </span>
+                            <form asp-area="Admin" asp-controller="Account" asp-action="Logout" method="post" class="inline">
+                                <button type="submit" class="inline-flex items-center gap-2 text-sm text-red-600 hover:text-red-800 font-medium">
+                                    <i class="fa-solid fa-right-from-bracket"></i>
+                                    <span>Cikis</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </header>
+
+                <main class="flex-1 p-8">
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="mb-4 flex items-center gap-2 rounded-lg bg-green-100 border border-green-300 text-green-800 px-4 py-3 text-sm">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>@TempData["Success"]</span>
+                        </div>
+                    }
+                    @if (TempData["Error"] != null)
+                    {
+                        <div class="mb-4 flex items-center gap-2 rounded-lg bg-red-100 border border-red-300 text-red-800 px-4 py-3 text-sm">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            <span>@TempData["Error"]</span>
+                        </div>
+                    }
+                    @RenderBody()
+                </main>
+            </div>
+        </div>
+    }
+    else
+    {
+        @RenderBody()
+    }
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

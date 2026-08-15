@@ -1,0 +1,120 @@
+@model CicekSepeti.DTOs.Product.ProductDetailDto
+@{
+    ViewData["Title"] = Model.Name;
+    var coupons = ViewBag.Coupons as List<CicekSepeti.DTOs.Coupon.CouponListDto>;
+}
+
+<!-- Breadcrumb -->
+<div class="max-w-7xl mx-auto px-4 pt-4">
+  <nav class="text-xs text-gray-500 flex items-center gap-2 flex-wrap">
+    <a asp-area="" asp-controller="Home" asp-action="Index" class="hover:text-brand-green">Ana Sayfa</a><span>/</span>
+    <a asp-area="" asp-controller="Category" asp-action="Products" asp-route-id="@Model.CategoryId" class="hover:text-brand-green">@Model.CategoryName</a><span>/</span>
+    <span class="text-gray-800 font-semibold">@Model.Name</span>
+  </nav>
+</div>
+
+<main class="max-w-7xl mx-auto px-4 pt-5 pb-16">
+  <div class="grid lg:grid-cols-2 gap-8">
+
+    <!-- SOL: tekli gorsel -->
+    <div>
+      @if (!string.IsNullOrEmpty(Model.ImageUrl))
+      {
+        <img src="@Model.ImageUrl" alt="@Model.Name" class="w-full rounded-2xl aspect-square object-cover" />
+      }
+      else
+      {
+        <div class="ph-stripes bg-gradient-to-br from-pink-50 to-purple-50 rounded-2xl aspect-square flex items-center justify-center">
+          <span class="text-[140px] select-none">g</span>
+        </div>
+      }
+    </div>
+
+    <!-- SA: urun bilgisi -->
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight mb-2">@Model.Name</h1>
+      <a asp-area="" asp-controller="Category" asp-action="Products" asp-route-id="@Model.CategoryId"
+         class="inline-block text-sm text-brand-green font-semibold hover:underline mb-4">@Model.CategoryName</a>
+
+      <p class="text-gray-600 text-sm leading-relaxed mb-5">@Model.Description</p>
+
+      <!-- Fiyat -->
+      <div class="flex items-end gap-3 mb-5">
+        <span class="text-3xl font-extrabold text-brand-green">@Model.Price.ToString("N2") TL</span>
+      </div>
+
+      <!-- Bu urune ait kuponlar -->
+      @if (coupons != null && coupons.Any())
+      {
+        <div class="flex flex-col gap-2 mb-5">
+          @foreach (var c in coupons)
+          {
+            var discounted = Model.Price * (1 - c.DiscountPercentage / 100m);
+            <div class="flex items-center gap-3 bg-gradient-to-r from-purple-50 to-pink-50 border border-pink-100 rounded-xl p-3">
+              <span class="w-10 h-10 shrink-0 bg-brand-pink/10 text-brand-pink rounded-lg flex items-center justify-center text-lg"><i class="fa-solid fa-ticket"></i></span>
+              <div class="text-sm">
+                <p class="font-bold text-gray-800"><span class="text-brand-pink">@c.Code</span> kuponuyla <span class="text-brand-pink">%@c.DiscountPercentage</span> indirim!</p>
+                <p class="text-xs text-gray-500">Bu kuponla fiyat: <span class="font-semibold text-brand-green">@discounted.ToString("N2") TL</span></p>
+              </div>
+            </div>
+          }
+        </div>
+      }
+
+      <!-- Stok durumu -->
+      <div class="mb-5">
+        @if (Model.Stock > 0)
+        {
+          <span class="inline-flex items-center gap-1.5 text-sm text-brand-green font-semibold"><i class="fa-solid fa-circle-check"></i> Stokta (@Model.Stock adet)</span>
+        }
+        else
+        {
+          <span class="inline-flex items-center gap-1.5 text-sm text-brand-pink font-semibold"><i class="fa-solid fa-circle-xmark"></i> Tukendi</span>
+        }
+      </div>
+
+      <!-- Adet + Sepete Ekle (gercek form) -->
+      <div class="flex flex-wrap items-center gap-3 mb-6">
+        <form asp-area="" asp-controller="Cart" asp-action="AddToCart" method="post" class="flex items-center gap-3">
+          <input type="hidden" name="productId" value="@Model.Id" />
+          <input type="hidden" name="quantity" id="quantity" value="1" />
+
+          <div class="flex items-center border border-gray-200 rounded-full overflow-hidden">
+            <button id="qty-dec" type="button" class="w-11 h-11 flex items-center justify-center text-gray-500 hover:bg-gray-50 transition"><i class="fa-solid fa-minus text-sm"></i></button>
+            <span id="qty" class="w-10 text-center font-bold">1</span>
+            <button id="qty-inc" type="button" class="w-11 h-11 flex items-center justify-center text-gray-500 hover:bg-gray-50 transition"><i class="fa-solid fa-plus text-sm"></i></button>
+          </div>
+
+          <button type="submit" @(Model.Stock <= 0 ? "disabled" : "")
+                  class="min-w-[180px] bg-brand-green hover:bg-brand-greenDark text-white font-bold rounded-full py-3.5 px-6 flex items-center justify-center gap-2 transition disabled:opacity-50 disabled:cursor-not-allowed">
+            <i class="fa-solid fa-cart-plus"></i> Sepete Ekle
+          </button>
+        </form>
+
+        @{
+            var returnUrl = Context.Request.Path + Context.Request.QueryString;
+            var favoriteButtonClass = Model.IsFavorite ? "text-brand-pink border-brand-pink" : "text-gray-400 border-gray-200";
+            var favoriteIconClass = Model.IsFavorite ? "fa-solid" : "fa-regular";
+        }
+        <form asp-area="" asp-controller="Favorite" asp-action="Toggle" asp-route-productId="@Model.Id" method="post">
+          <input type="hidden" name="returnUrl" value="@returnUrl" />
+          <button type="submit" class="fav-btn w-12 h-12 shrink-0 border rounded-full flex items-center justify-center @favoriteButtonClass hover:text-brand-pink hover:border-brand-pink transition" title="Favorilere ekle">
+            <i class="@favoriteIconClass fa-heart text-lg"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+
+@section Scripts {
+  <script>
+    // Adet secimi: hem gorunen sayiyi hem gizli input'u gunceller
+    let qty = 1;
+    const qSpan = document.getElementById('qty');
+    const qInput = document.getElementById('quantity');
+    function setQty(v) { qty = v; qSpan.textContent = v; qInput.value = v; }
+    document.getElementById('qty-inc').onclick = () => setQty(qty + 1);
+    document.getElementById('qty-dec').onclick = () => { if (qty > 1) setQty(qty - 1); };
+  </script>
+}

@@ -1,0 +1,63 @@
+@model CicekSepeti.DTOs.Account.UserLoginDto
+@{
+    ViewData["Title"] = "Giris Yap";
+}
+
+<section class="min-h-[70vh] bg-gradient-to-br from-pink-50 via-purple-50 to-green-50 flex items-center justify-center p-4">
+  <div class="w-full max-w-md">
+    <div class="bg-white rounded-2xl shadow-xl border border-gray-100 p-7 sm:p-8">
+      <h1 class="text-2xl font-extrabold mb-1">Giris Yap</h1>
+      <p class="text-sm text-gray-500 mb-6">Hesabina giris yaparak alisverise devam et.</p>
+
+      <form asp-controller="Account" asp-action="Login" method="post" asp-route-returnUrl="@ViewData["ReturnUrl"]" novalidate>
+        <div asp-validation-summary="ModelOnly" class="text-sm text-brand-pink mb-4"></div>
+
+        <!-- E-posta -->
+        <label asp-for="Email" class="block text-sm font-semibold mb-1.5"></label>
+        <div class="relative mb-4">
+          <i class="fa-regular fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+          <input asp-for="Email" type="email" placeholder="ornek@mail.com"
+                 class="w-full border border-gray-200 rounded-xl py-3 pl-11 pr-4 text-sm focus:outline-none focus:border-brand-green focus:ring-1 focus:ring-brand-green" />
+          <span asp-validation-for="Email" class="text-xs text-brand-pink mt-1 block"></span>
+        </div>
+
+        <!-- Sifre -->
+        <label asp-for="Password" class="block text-sm font-semibold mb-1.5"></label>
+        <div class="relative mb-2">
+          <i class="fa-solid fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+          <input asp-for="Password" placeholder=""
+                 class="w-full border border-gray-200 rounded-xl py-3 pl-11 pr-11 text-sm focus:outline-none focus:border-brand-green focus:ring-1 focus:ring-brand-green" />
+          <button type="button" data-toggle="Password" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"><i class="fa-regular fa-eye"></i></button>
+          <span asp-validation-for="Password" class="text-xs text-brand-pink mt-1 block"></span>
+        </div>
+
+        <div class="flex items-center justify-between mb-5">
+          <label class="flex items-center gap-2 text-sm text-gray-600">
+            <input asp-for="RememberMe" class="h-4 w-4 rounded border-gray-300 text-brand-green" />
+            <span>@Html.DisplayNameFor(m => m.RememberMe)</span>
+          </label>
+        </div>
+
+        <button type="submit" class="w-full bg-brand-green hover:bg-brand-greenDark text-white font-bold rounded-xl py-3.5 transition">Giris Yap</button>
+      </form>
+
+      <p class="text-center text-sm text-gray-500 mt-6">
+        Hesabin yok mu?
+        <a asp-controller="Account" asp-action="Register" asp-route-returnUrl="@ViewData["ReturnUrl"]" class="font-bold text-brand-pink hover:underline">Uye Ol</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+@section Scripts {
+  <partial name="_ValidationScriptsPartial" />
+  <script>
+    // Sifre goster/gizle
+    document.querySelectorAll('[data-toggle]').forEach((b) => b.onclick = () => {
+      const inp = document.getElementById(b.dataset.toggle);
+      const show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      b.querySelector('i').className = show ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
+    });
+  </script>
+}

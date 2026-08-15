@@ -1,0 +1,92 @@
+@model CicekSepeti.DTOs.Coupon.CouponUpdateDto
+@{
+    ViewData["Title"] = "Kupon Duzenle";
+}
+
+<div class="max-w-xl">
+    <div class="flex items-center justify-between mb-6">
+        <h2 class="text-xl font-bold text-gray-800">Kupon Duzenle</h2>
+        <a asp-action="Index" class="text-sm text-gray-500 hover:text-gray-800">Geri - Listeye don</a>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+        <form asp-action="Edit" method="post">
+            <div asp-validation-summary="ModelOnly" class="mb-4 text-sm text-red-600"></div>
+            <input type="hidden" asp-for="Id" />
+
+            <div class="mb-4">
+                <label asp-for="Code" class="block text-sm font-medium text-gray-700 mb-1"></label>
+                <input asp-for="Code" placeholder="orn. BAHAR20"
+                       class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-pink-500 outline-none uppercase" />
+                <span asp-validation-for="Code" class="text-xs text-red-600"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="DiscountPercentage" class="block text-sm font-medium text-gray-700 mb-1"></label>
+                <input asp-for="DiscountPercentage" type="number" min="1" max="100"
+                       class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-pink-500 outline-none" />
+                <span asp-validation-for="DiscountPercentage" class="text-xs text-red-600"></span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 mb-4">
+                <div>
+                    <label asp-for="StartDate" class="block text-sm font-medium text-gray-700 mb-1"></label>
+                    <input asp-for="StartDate"
+                           class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-pink-500 outline-none" />
+                    <span asp-validation-for="StartDate" class="text-xs text-red-600"></span>
+                </div>
+                <div>
+                    <label asp-for="EndDate" class="block text-sm font-medium text-gray-700 mb-1"></label>
+                    <input asp-for="EndDate"
+                           class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-pink-500 outline-none" />
+                    <span asp-validation-for="EndDate" class="text-xs text-red-600"></span>
+                </div>
+            </div>
+
+            @{
+                var products = ViewBag.Products as List<CicekSepeti.DTOs.Product.ProductListDto>
+                               ?? new List<CicekSepeti.DTOs.Product.ProductListDto>();
+            }
+            <div class="mb-4">
+                <label class="block text-sm font-medium text-gray-700 mb-2">Gecerli Urunler</label>
+                <div class="max-h-56 overflow-y-auto border border-gray-200 rounded-lg p-3 space-y-2">
+                    @if (!products.Any())
+                    {
+                        <p class="text-sm text-gray-400">Henuz urun yok.</p>
+                    }
+                    else
+                    {
+                        foreach (var p in products)
+                        {
+                            var isChecked = Model.SelectedProductIds.Contains(p.Id);
+                            <label class="flex items-center gap-2 text-sm text-gray-700">
+                                <input type="checkbox" name="SelectedProductIds" value="@p.Id"
+                                       @(isChecked ? "checked" : "")
+                                       class="h-4 w-4 text-pink-600 rounded border-gray-300" />
+                                <span>@p.Name <span class="text-gray-400">(@p.Price.ToString("N2") )</span></span>
+                            </label>
+                        }
+                    }
+                </div>
+                <span class="text-xs text-gray-400">Bos birakirsan kupon hicbir urune bagli olmaz.</span>
+            </div>
+
+            <div class="mb-6 flex items-center gap-2">
+                <input asp-for="IsActive" class="h-4 w-4 text-pink-600 rounded border-gray-300" />
+                <label asp-for="IsActive" class="text-sm text-gray-700"></label>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <button type="submit"
+                        class="bg-pink-600 hover:bg-pink-700 text-white font-semibold px-5 py-2.5 rounded-lg transition">
+                    Guncelle
+                </button>
+                <a asp-action="Index" class="text-sm text-gray-500 hover:text-gray-800">Iptal</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

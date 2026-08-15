@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Çiçek Sepeti — Ana Sayfa</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Nunito Sans"', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              green: '#16a34a',
+              greenDark: '#15803d',
+              pink: '#ec4899',
+              purple: '#a855f7',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body { font-family: 'Nunito Sans', system-ui, sans-serif; }
+    /* Özgün logo: renkli pinwheel çiçek işareti */
+    .logo-mark { position: relative; width: 34px; height: 34px; }
+    .logo-mark span {
+      position: absolute; top: 50%; left: 50%; width: 16px; height: 16px;
+      border-radius: 50% 50% 50% 0; transform-origin: 0 0;
+    }
+    .logo-mark span:nth-child(1) { background:#ec4899; transform: translate(-1px,-1px) rotate(0deg); }
+    .logo-mark span:nth-child(2) { background:#a855f7; transform: translate(-1px,-1px) rotate(72deg); }
+    .logo-mark span:nth-child(3) { background:#f59e0b; transform: translate(-1px,-1px) rotate(144deg); }
+    .logo-mark span:nth-child(4) { background:#16a34a; transform: translate(-1px,-1px) rotate(216deg); }
+    .logo-mark span:nth-child(5) { background:#3b82f6; transform: translate(-1px,-1px) rotate(288deg); }
+    .logo-mark::after {
+      content:''; position:absolute; top:50%; left:50%; width:12px; height:12px;
+      background:#fff; border-radius:50%; transform: translate(-50%,-50%); z-index:2;
+    }
+    /* Ürün görseli placeholder şeritleri */
+    .ph-stripes {
+      background-image: repeating-linear-gradient(45deg, rgba(0,0,0,.035) 0 10px, transparent 10px 20px);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- ============ HEADER ============ -->
+  <header class="bg-white shadow-sm sticky top-0 z-40">
+    <!-- Üst satır -->
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center gap-4">
+
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2 shrink-0">
+        <span class="logo-mark"><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="text-xl font-extrabold leading-none">
+          <span class="text-brand-pink">çiçek</span><span class="text-brand-green">sepeti</span>
+        </span>
+      </a>
+
+      <!-- Arama (dekoratif) -->
+      <div class="flex-1 hidden md:block">
+        <div class="relative">
+          <input type="text" placeholder="Çiçek, hediye veya kategori ara..."
+            class="w-full border border-gray-200 rounded-full py-2.5 pl-5 pr-12 text-sm focus:outline-none focus:border-brand-green focus:ring-1 focus:ring-brand-green" />
+          <button class="absolute right-1.5 top-1/2 -translate-y-1/2 bg-brand-green hover:bg-brand-greenDark text-white w-9 h-9 rounded-full flex items-center justify-center transition">
+            <i class="fa-solid fa-magnifying-glass text-sm"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sağ aksiyonlar -->
+      <nav class="flex items-center gap-1 sm:gap-2 shrink-0">
+        <a href="#" class="flex flex-col items-center px-2.5 py-1 rounded-lg text-gray-600 hover:text-brand-pink hover:bg-pink-50 transition">
+          <i class="fa-regular fa-heart text-lg"></i>
+          <span class="text-[11px] mt-0.5 hidden sm:block">Favorilerim</span>
+        </a>
+        <a href="#" class="flex flex-col items-center px-2.5 py-1 rounded-lg text-gray-600 hover:text-brand-green hover:bg-green-50 transition">
+          <i class="fa-solid fa-box text-lg"></i>
+          <span class="text-[11px] mt-0.5 hidden sm:block">Siparişlerim</span>
+        </a>
+
+        <!-- Hesabım dropdown -->
+        <div class="relative group">
+          <button class="flex flex-col items-center px-2.5 py-1 rounded-lg text-gray-600 hover:text-brand-green hover:bg-green-50 transition">
+            <i class="fa-regular fa-user text-lg"></i>
+            <span class="text-[11px] mt-0.5 hidden sm:block">Hesabım</span>
+          </button>
+          <div class="absolute right-0 top-full pt-2 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition">
+            <div class="bg-white rounded-xl shadow-xl border border-gray-100 p-3">
+              <!-- Giriş yapılmamış durum -->
+              <p class="text-xs text-gray-400 mb-2 px-1">Hesabına giriş yap</p>
+              <a href="Giris.html" class="block bg-brand-green hover:bg-brand-greenDark text-white text-center text-sm font-semibold rounded-lg py-2 mb-2 transition">Giriş Yap</a>
+              <a href="Kayit.html" class="block border border-gray-200 hover:border-brand-green text-center text-sm font-semibold rounded-lg py-2 transition">Üye Ol</a>
+              <!-- Giriş yapılmış durum (örnek):
+              <p class="text-sm font-semibold px-1">ornek@mail.com</p>
+              -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Sepet -->
+        <a href="#" class="ml-1 flex items-center gap-2 bg-brand-green hover:bg-brand-greenDark text-white px-3 sm:px-4 py-2.5 rounded-full font-semibold text-sm transition">
+          <span class="relative">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="absolute -top-2 -right-2 bg-brand-pink text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">3</span>
+          </span>
+          <span class="hidden sm:block">Sepetim</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Mobil arama -->
+    <div class="md:hidden px-4 pb-3">
+      <div class="relative">
+        <input type="text" placeholder="Çiçek, hediye veya kategori ara..."
+          class="w-full border border-gray-200 rounded-full py-2.5 pl-5 pr-12 text-sm focus:outline-none focus:border-brand-green" />
+        <button class="absolute right-1.5 top-1/2 -translate-y-1/2 bg-brand-green text-white w-9 h-9 rounded-full flex items-center justify-center">
+          <i class="fa-solid fa-magnifying-glass text-sm"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Kategori menüsü (DB'den) -->
+    <div class="border-t border-gray-100 bg-white">
+      <div class="max-w-7xl mx-auto px-4">
+        <ul class="flex items-center gap-1 overflow-x-auto no-scrollbar text-sm font-semibold text-gray-600 py-2.5">
+          <li><a href="#" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full hover:bg-green-50 hover:text-brand-green whitespace-nowrap transition"><i class="fa-solid fa-fire text-brand-pink"></i> Çok Satanlar</a></li>
+          <li><a href="#" class="px-3 py-1.5 rounded-full hover:bg-green-50 hover:text-brand-green whitespace-nowrap transition">🌹 Güller</a></li>
+          <li><a href="#" class="px-3 py-1.5 rounded-full hover:bg-green-50 hover:text-brand-green whitespace-nowrap transition">💐 Buketler</a></li>
+          <li><a href="#" class="px-3 py-1.5 rounded-full hover:bg-green-50 hover:text-brand-green whitespace-nowrap transition">🌷 Mevsim Çiçekleri</a></li>
+          <li><a href="#" class="px-3 py-1.5 rounded-full hover:bg-green-50 hover:text-brand-green whitespace-nowrap transition">🪴 Saksı Çiçekleri</a></li>
+          <li><a href="#" class="px-3 py-1.5 rounded-full hover:bg-green-50 hover:text-brand-green whitespace-nowrap transition">🌸 Orkideler</a></li>
+          <li><a href="#" class="px-3 py-1.5 rounded-full hover:bg-green-50 hover:text-brand-green whitespace-nowrap transition">🎂 Doğum Günü</a></li>
+          <li><a href="#" class="px-3 py-1.5 rounded-full hover:bg-green-50 hover:text-brand-green whitespace-nowrap transition">🍫 Çikolata & Hediye</a></li>
+          <li><a href="#" class="px-3 py-1.5 rounded-full hover:bg-green-50 hover:text-brand-green whitespace-nowrap transition">🧸 Teraryum</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="max-w-7xl mx-auto px-4 pt-5">
+    <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-pink via-brand-purple to-brand-green text-white p-8 sm:p-12">
+      <div class="relative z-10 max-w-lg">
+        <span class="inline-block bg-white/20 backdrop-blur px-3 py-1 rounded-full text-xs font-bold tracking-wide mb-4">AYNI GÜN TESLİMAT</span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight mb-3">Sevdiklerinize<br />Özel Çiçekler</h1>
+        <p class="text-white/90 mb-6 text-sm sm:text-base">En taze çiçekler ve özenle hazırlanmış hediyeler kapınızda. Mutluluğu bugün gönderin.</p>
+        <a href="#urunler" class="inline-flex items-center gap-2 bg-white text-brand-pink font-bold px-6 py-3 rounded-full hover:scale-[1.03] transition">
+          Hemen Keşfet <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+      <!-- dekoratif daireler -->
+      <div class="absolute -right-10 -top-10 w-52 h-52 bg-white/10 rounded-full"></div>
+      <div class="absolute right-24 bottom-0 w-32 h-32 bg-white/10 rounded-full"></div>
+      <i class="fa-solid fa-seedling absolute right-8 bottom-6 text-white/20 text-[120px] hidden sm:block"></i>
+    </div>
+  </section>
+
+  <!-- ============ KATEGORİLER (DB'den) ============ -->
+  <section class="max-w-7xl mx-auto px-4 pt-10">
+    <h2 class="text-xl sm:text-2xl font-extrabold mb-5">Kategoriler</h2>
+    <div class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+      <a href="#" class="group bg-white rounded-xl border border-gray-100 hover:border-brand-green hover:shadow-md p-4 flex flex-col items-center gap-2 transition">
+        <span class="text-3xl group-hover:scale-110 transition">🌹</span>
+        <span class="text-xs font-semibold text-center text-gray-700">Güller</span>
+      </a>
+      <a href="#" class="group bg-white rounded-xl border border-gray-100 hover:border-brand-green hover:shadow-md p-4 flex flex-col items-center gap-2 transition">
+        <span class="text-3xl group-hover:scale-110 transition">💐</span>
+        <span class="text-xs font-semibold text-center text-gray-700">Buketler</span>
+      </a>
+      <a href="#" class="group bg-white rounded-xl border border-gray-100 hover:border-brand-green hover:shadow-md p-4 flex flex-col items-center gap-2 transition">
+        <span class="text-3xl group-hover:scale-110 transition">🌷</span>
+        <span class="text-xs font-semibold text-center text-gray-700">Mevsim Çiçekleri</span>
+      </a>
+      <a href="#" class="group bg-white rounded-xl border border-gray-100 hover:border-brand-green hover:shadow-md p-4 flex flex-col items-center gap-2 transition">
+        <span class="text-3xl group-hover:scale-110 transition">🪴</span>
+        <span class="text-xs font-semibold text-center text-gray-700">Saksı Çiçekleri</span>
+      </a>
+      <a href="#" class="group bg-white rounded-xl border border-gray-100 hover:border-brand-green hover:shadow-md p-4 flex flex-col items-center gap-2 transition">
+        <span class="text-3xl group-hover:scale-110 transition">🌸</span>
+        <span class="text-xs font-semibold text-center text-gray-700">Orkideler</span>
+      </a>
+      <a href="#" class="group bg-white rounded-xl border border-gray-100 hover:border-brand-green hover:shadow-md p-4 flex flex-col items-center gap-2 transition">
+        <span class="text-3xl group-hover:scale-110 transition">🎂</span>
+        <span class="text-xs font-semibold text-center text-gray-700">Doğum Günü</span>
+      </a>
+      <a href="#" class="group bg-white rounded-xl border border-gray-100 hover:border-brand-green hover:shadow-md p-4 flex flex-col items-center gap-2 transition">
+        <span class="text-3xl group-hover:scale-110 transition">🍫</span>
+        <span class="text-xs font-semibold text-center text-gray-700">Çikolata & Hediye</span>
+      </a>
+      <a href="#" class="group bg-white rounded-xl border border-gray-100 hover:border-brand-green hover:shadow-md p-4 flex flex-col items-center gap-2 transition">
+        <span class="text-3xl group-hover:scale-110 transition">🧸</span>
+        <span class="text-xs font-semibold text-center text-gray-700">Teraryum</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ ÜRÜNLER (DB'den) ============ -->
+  <section id="urunler" class="max-w-7xl mx-auto px-4 pt-10 pb-16">
+    <div class="flex items-end justify-between mb-5">
+      <h2 class="text-xl sm:text-2xl font-extrabold">Öne Çıkan Ürünler</h2>
+      <a href="#" class="text-sm font-semibold text-brand-green hover:underline">Tümünü Gör <i class="fa-solid fa-chevron-right text-xs"></i></a>
+    </div>
+
+    <div id="product-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="bg-white border-t border-gray-100 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500">
+      <div class="flex items-center gap-2">
+        <span class="logo-mark scale-90"><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="font-extrabold"><span class="text-brand-pink">çiçek</span><span class="text-brand-green">sepeti</span></span>
+      </div>
+      <p>© 2026 Tüm hakları saklıdır.</p>
+      <div class="flex items-center gap-4 text-lg">
+        <a href="#" class="hover:text-brand-pink"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="hover:text-brand-green"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#" class="hover:text-brand-pink"><i class="fa-brands fa-x-twitter"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Ürün kartları (DB döngüsü yerine örnek veri) -->
+  <script>
+    // ASP.NET'te bu liste Model.Products olacak; burada örnek veri ile dolduruldu.
+    const products = [
+      { name: 'Kırmızı Güller Buketi (15 Adet)', price: 549.90, badge: 'Çok Satan', emoji: '🌹' },
+      { name: 'Pastel Mevsim Çiçekleri', price: 389.00, badge: '', emoji: '🌷' },
+      { name: 'Beyaz Orkide (Çift Dal)', price: 749.50, badge: 'Yeni', emoji: '🌸' },
+      { name: 'Papatya & Lisyantus Aranjmanı', price: 429.90, badge: '', emoji: '💐' },
+      { name: 'Lüks Çikolata & Gül Kutusu', price: 899.00, badge: 'Çok Satan', emoji: '🍫' },
+      { name: 'Sukulent Teraryum Bahçesi', price: 319.90, badge: '', emoji: '🪴' },
+      { name: 'Renkli Lale Buketi', price: 459.00, badge: '', emoji: '🌷' },
+      { name: 'Doğum Günü Sürpriz Kutusu', price: 629.90, badge: 'Yeni', emoji: '🎁' },
+    ];
+
+    const fmtTL = (n) =>
+      new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 2 }).format(n) + ' TL';
+
+    const grid = document.getElementById('product-grid');
+    grid.innerHTML = products.map((p) => `
+      <a href="Detay.html" class="group bg-white rounded-2xl border border-gray-100 hover:shadow-lg overflow-hidden transition flex flex-col">
+        <div class="relative">
+          <!-- Ürün görseli placeholder (gerçek görsel: <img src="@p.ImageUrl">) -->
+          <div class="ph-stripes aspect-square bg-gradient-to-br from-pink-50 to-purple-50 flex items-center justify-center">
+            <span class="text-6xl opacity-80 group-hover:scale-110 transition">${p.emoji}</span>
+          </div>
+          ${p.badge ? `<span class="absolute top-3 left-3 bg-brand-pink text-white text-[10px] font-bold px-2 py-1 rounded-full">${p.badge}</span>` : ''}
+          <!-- Favori (dekoratif) -->
+          <button class="fav-btn absolute top-3 right-3 w-9 h-9 bg-white/90 backdrop-blur rounded-full flex items-center justify-center text-gray-400 hover:text-brand-pink shadow-sm transition">
+            <i class="fa-regular fa-heart"></i>
+          </button>
+        </div>
+        <div class="p-3 flex flex-col flex-1">
+          <h3 class="text-sm font-semibold text-gray-800 leading-snug mb-1 line-clamp-2 min-h-[2.5rem]">${p.name}</h3>
+          <div class="mt-auto pt-2">
+            <p class="text-lg font-extrabold text-brand-green mb-2">${fmtTL(p.price)}</p>
+            <button class="w-full bg-brand-green hover:bg-brand-greenDark text-white text-sm font-semibold rounded-full py-2.5 flex items-center justify-center gap-2 transition">
+              <i class="fa-solid fa-cart-plus"></i> Sepete Ekle
+            </button>
+          </div>
+        </div>
+      </a>
+    `).join('');
+
+    // Dekoratif favori toggle
+    grid.addEventListener('click', (e) => {
+      const btn = e.target.closest('.fav-btn');
+      if (!btn) return;
+      e.preventDefault();
+      const icon = btn.querySelector('i');
+      const on = icon.classList.toggle('fa-solid');
+      icon.classList.toggle('fa-regular', !on);
+      btn.classList.toggle('text-brand-pink', on);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+@model List<CicekSepeti.DTOs.Order.OrderListDto>
+@using CicekSepeti.Models
+@{
+    ViewData["Title"] = "Siparislerim";
+
+    string FilterKey(OrderStatus status) => status switch
+    {
+        OrderStatus.Kargoda => "yolda",
+        OrderStatus.TeslimEdildi => "teslim",
+        OrderStatus.Iptal => "iptal",
+        _ => "hazirlaniyor"
+    };
+
+    string StatusClass(OrderStatus status) => status switch
+    {
+        OrderStatus.Kargoda => "bg-blue-50 text-blue-600",
+        OrderStatus.TeslimEdildi => "bg-green-50 text-brand-green",
+        OrderStatus.Iptal => "bg-gray-100 text-gray-500",
+        _ => "bg-amber-50 text-amber-600"
+    };
+
+    string StatusIcon(OrderStatus status) => status switch
+    {
+        OrderStatus.Kargoda => "fa-truck-fast",
+        OrderStatus.TeslimEdildi => "fa-circle-check",
+        OrderStatus.Iptal => "fa-circle-xmark",
+        _ => "fa-box-open"
+    };
+}
+
+<main class="max-w-5xl mx-auto px-4 py-8">
+  <div class="mb-6">
+    <nav class="text-xs text-gray-500 flex items-center gap-2 mb-2">
+      <a asp-area="" asp-controller="Home" asp-action="Index" class="hover:text-brand-green">Ana Sayfa</a><span>/</span>
+      <span class="text-gray-800 font-semibold">Siparislerim</span>
+    </nav>
+    <h1 class="text-2xl sm:text-3xl font-extrabold">Siparislerim</h1>
+  </div>
+
+  @if (TempData["Error"] != null)
+  {
+    <div class="mb-4 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm font-semibold text-red-600">@TempData["Error"]</div>
+  }
+
+  @if (!Model.Any())
+  {
+    <div class="text-center py-16">
+      <div class="text-5xl mb-3"><i class="fa-solid fa-bag-shopping text-gray-300"></i></div>
+      <p class="font-bold text-lg mb-1">Henuz siparisiniz yok</p>
+      <a asp-area="" asp-controller="Home" asp-action="Index" class="text-sm font-semibold text-brand-green hover:underline">Alisverise basla</a>
+    </div>
+  }
+  else
+  {
+    <div class="flex items-center gap-2 overflow-x-auto pb-1 mb-6 text-sm font-semibold">
+      <button type="button" data-filter="all" class="filter-tab px-4 py-2 rounded-full bg-brand-green text-white whitespace-nowrap transition">Tumu</button>
+      <button type="button" data-filter="hazirlaniyor" class="filter-tab px-4 py-2 rounded-full bg-white border border-gray-200 text-gray-600 hover:border-brand-green whitespace-nowrap transition">Hazirlaniyor</button>
+      <button type="button" data-filter="yolda" class="filter-tab px-4 py-2 rounded-full bg-white border border-gray-200 text-gray-600 hover:border-brand-green whitespace-nowrap transition">Yolda</button>
+      <button type="button" data-filter="teslim" class="filter-tab px-4 py-2 rounded-full bg-white border border-gray-200 text-gray-600 hover:border-brand-green whitespace-nowrap transition">Teslim Edildi</button>
+      <button type="button" data-filter="iptal" class="filter-tab px-4 py-2 rounded-full bg-white border border-gray-200 text-gray-600 hover:border-brand-green whitespace-nowrap transition">Iptal</button>
+    </div>
+
+    <div id="orders" class="flex flex-col gap-4">
+      @foreach (var order in Model)
+      {
+        <div class="order-card bg-white rounded-2xl border border-gray-100 overflow-hidden" data-status="@FilterKey(order.Status)">
+          <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3 bg-gray-50/70 border-b border-gray-100">
+            <div class="flex items-center gap-4 text-sm">
+              <div><span class="text-gray-400 text-xs block">Siparis No</span><span class="font-bold">#@order.Id</span></div>
+              <div><span class="text-gray-400 text-xs block">Tarih</span><span class="font-semibold">@order.OrderDate.ToString("dd.MM.yyyy HH:mm")</span></div>
+            </div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full @StatusClass(order.Status)">
+              <i class="fa-solid @StatusIcon(order.Status)"></i> @order.StatusText
+            </span>
+          </div>
+
+          <div class="px-5 py-4 flex flex-col gap-3">
+            @foreach (var item in order.Items)
+            {
+              <div class="flex items-center gap-3">
+                <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-pink-50 to-purple-50 flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-seedling text-xl text-brand-pink"></i>
+                </div>
+                <div class="text-sm">
+                  <p class="font-semibold leading-tight">@item.ProductName</p>
+                  <p class="text-gray-500 text-xs">@item.Quantity adet</p>
+                </div>
+              </div>
+            }
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3 border-t border-gray-100">
+            <div class="text-sm"><span class="text-gray-500">Toplam:</span> <span class="font-extrabold text-brand-green text-base">@order.TotalPrice.ToString("N2") TL</span></div>
+            <div class="flex items-center gap-2">
+              <a asp-controller="Order" asp-action="Details" asp-route-id="@order.Id" class="text-sm font-semibold border border-gray-200 hover:border-brand-green rounded-full px-4 py-2 transition">Detay</a>
+              <a asp-area="" asp-controller="Home" asp-action="Index" class="text-sm font-semibold bg-brand-green hover:bg-brand-greenDark text-white rounded-full px-4 py-2 transition">Tekrar Siparis Ver</a>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <div id="empty-filter" class="hidden text-center py-16">
+      <div class="text-5xl mb-3"><i class="fa-solid fa-box-open text-gray-300"></i></div>
+      <p class="font-bold text-lg mb-1">Bu filtrede siparis yok</p>
+      <p class="text-sm text-gray-500">Farkli bir sekme secmeyi dene.</p>
+    </div>
+  }
+</main>
+
+@section Scripts {
+  <script>
+    document.querySelectorAll('.filter-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const filter = tab.dataset.filter;
+        let visibleCount = 0;
+
+        document.querySelectorAll('.filter-tab').forEach((item) => {
+          item.classList.remove('bg-brand-green', 'text-white');
+          item.classList.add('bg-white', 'border', 'border-gray-200', 'text-gray-600');
+        });
+
+        tab.classList.add('bg-brand-green', 'text-white');
+        tab.classList.remove('bg-white', 'border', 'border-gray-200', 'text-gray-600');
+
+        document.querySelectorAll('.order-card').forEach((card) => {
+          const show = filter === 'all' || card.dataset.status === filter;
+          card.classList.toggle('hidden', !show);
+          if (show) visibleCount++;
+        });
+
+        document.getElementById('empty-filter')?.classList.toggle('hidden', visibleCount > 0);
+      });
+    });
+  </script>
+}

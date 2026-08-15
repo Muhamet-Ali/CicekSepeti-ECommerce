@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Favorilerim — Çiçek Sepeti</title>
+
+  <!-- Bunlar layout'unda zaten var; sadece önizleme için burada -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = { theme: { extend: {
+      fontFamily: { sans: ['"Nunito Sans"', 'system-ui', 'sans-serif'] },
+      colors: { brand: { green: '#16a34a', greenDark: '#15803d', pink: '#ec4899', purple: '#a855f7' } },
+    } } };
+  </script>
+  <style>
+    body { font-family: 'Nunito Sans', system-ui, sans-serif; }
+    .ph-stripes { background-image: repeating-linear-gradient(45deg, rgba(0,0,0,.035) 0 10px, transparent 10px 20px); }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+<!-- ===================== BURADAN KOPYALA (layout içine) ===================== -->
+<main class="max-w-7xl mx-auto px-4 py-8">
+
+  <!-- Başlık -->
+  <div class="mb-6">
+    <nav class="text-xs text-gray-500 flex items-center gap-2 mb-2">
+      <a href="Index.html" class="hover:text-brand-green">Ana Sayfa</a><span>/</span>
+      <span class="text-gray-800 font-semibold">Favorilerim</span>
+    </nav>
+    <h1 class="text-2xl sm:text-3xl font-extrabold">Favorilerim <span id="fav-total" class="text-gray-400 font-bold text-lg"></span></h1>
+  </div>
+
+  <!-- Favori ürünler grid (DB: @Model.Favorites) -->
+  <div id="fav-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+</main>
+<!-- ===================== KOPYALAMA SONU ===================== -->
+
+<script>
+  // ASP.NET'te bu liste @Model.Favorites olacak.
+  const favorites = [
+    { name: 'Kırmızı Güller Buketi (15 Adet)', price: 549.90, emoji: '🌹' },
+    { name: 'Beyaz Orkide (Çift Dal)', price: 749.50, emoji: '🌸' },
+    { name: 'Pastel Mevsim Çiçekleri', price: 389.00, emoji: '🌷' },
+    { name: 'Lüks Çikolata & Gül Kutusu', price: 899.00, emoji: '🍫' },
+    { name: 'Sukulent Teraryum Bahçesi', price: 319.90, emoji: '🪴' },
+    { name: 'Renkli Lale Buketi', price: 459.00, emoji: '🌷' },
+  ];
+
+  const fmtTL = (n) => new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 2 }).format(n) + ' TL';
+
+  document.getElementById('fav-total').textContent = '(' + favorites.length + ' ürün)';
+
+  // Sadece görüntüler ve karta tıklayınca detay sayfasına gider.
+  document.getElementById('fav-grid').innerHTML = favorites.map((p) => `
+    <a href="Detay.html" class="group bg-white rounded-2xl border border-gray-100 hover:shadow-lg overflow-hidden transition flex flex-col">
+      <div class="relative">
+        <div class="ph-stripes aspect-square bg-gradient-to-br from-pink-50 to-purple-50 flex items-center justify-center">
+          <span class="text-6xl opacity-80 group-hover:scale-110 transition">${p.emoji}</span>
+        </div>
+        <span class="absolute top-3 right-3 w-9 h-9 bg-white/90 backdrop-blur rounded-full flex items-center justify-center text-brand-pink shadow-sm">
+          <i class="fa-solid fa-heart"></i>
+        </span>
+      </div>
+      <div class="p-3 flex flex-col flex-1">
+        <h3 class="text-sm font-semibold text-gray-800 leading-snug mb-1 line-clamp-2 min-h-[2.5rem]">${p.name}</h3>
+        <p class="mt-auto pt-2 text-lg font-extrabold text-brand-green">${fmtTL(p.price)}</p>
+      </div>
+    </a>
+  `).join('');
+</script>
+</body>
+</html>

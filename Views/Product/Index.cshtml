@@ -1,0 +1,32 @@
+@model List<CicekSepeti.DTOs.Product.ProductListDto>
+@{
+    ViewData["Title"] = "Tum runler";
+}
+
+<section class="max-w-7xl mx-auto px-4 pt-6 pb-16">
+
+  <!-- Breadcrumb -->
+  <nav class="text-sm text-gray-500 mb-4">
+    <a asp-area="" asp-controller="Home" asp-action="Index" class="hover:text-brand-green">Ana Sayfa</a>
+    <span class="mx-1">/</span>
+    <span class="text-gray-700 font-semibold">Tum runler</span>
+  </nav>
+
+  <h1 class="text-2xl font-extrabold mb-5">Tum runler</h1>
+
+  @if (!Model.Any())
+  {
+    <div class="bg-white rounded-xl border border-gray-100 p-10 text-center text-gray-500">
+      Henuz urun eklenmemis.
+    </div>
+  }
+  else
+  {
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      @foreach (var p in Model)
+      {
+        @await Html.PartialAsync("_ProductCard", p)
+      }
+    </div>
+  }
+</section>

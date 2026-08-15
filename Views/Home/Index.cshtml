@@ -1,0 +1,71 @@
+@model List<CicekSepeti.DTOs.Product.ProductListDto>
+@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<!-- ============ HERO ============ -->
+<section class="max-w-7xl mx-auto px-4 pt-5">
+  <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-pink via-brand-purple to-brand-green text-white p-8 sm:p-12">
+    <div class="relative z-10 max-w-lg">
+      <span class="inline-block bg-white/20 backdrop-blur px-3 py-1 rounded-full text-xs font-bold tracking-wide mb-4">AYNI GN TESLIMAT</span>
+      <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight mb-3">Sevdiklerinize<br />Ozel Cicekler</h1>
+      <p class="text-white/90 mb-6 text-sm sm:text-base">En taze cicekler ve ozenle hazirlanmis hediyeler kapinizda. Mutlulugu bugun gonderin.</p>
+      <a href="#urunler" class="inline-flex items-center gap-2 bg-white text-brand-pink font-bold px-6 py-3 rounded-full hover:scale-[1.03] transition">
+        Hemen Kesfet <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+    <!-- dekoratif daireler -->
+    <div class="absolute -right-10 -top-10 w-52 h-52 bg-white/10 rounded-full"></div>
+    <div class="absolute right-24 bottom-0 w-32 h-32 bg-white/10 rounded-full"></div>
+    <i class="fa-solid fa-seedling absolute right-8 bottom-6 text-white/20 text-[120px] hidden sm:block"></i>
+  </div>
+</section>
+
+<!-- ============ KATEGORILER (DB'den - ViewBag.Categories) ============ -->
+@* <section class="max-w-7xl mx-auto px-4 pt-10">
+  <h2 class="text-xl sm:text-2xl font-extrabold mb-5">Kategoriler</h2>
+  @{
+      var gridCategories = ViewBag.Categories as List<CicekSepeti.DTOs.Category.CategoryListDto>;
+  }
+  @if (gridCategories == null || !gridCategories.Any())
+  {
+    <p class="text-gray-400 text-sm">Henuz kategori eklenmemis.</p>
+  }
+  else
+  {
+    <div class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+      @foreach (var c in gridCategories)
+      {
+        <a asp-controller="Category" asp-action="Products" asp-route-id="@c.Id"
+           class="group bg-white rounded-xl border border-gray-100 hover:border-brand-green hover:shadow-md p-4 flex flex-col items-center gap-2 transition">
+          <span class="text-3xl group-hover:scale-110 transition">g</span>
+          <span class="text-xs font-semibold text-center text-gray-700">@c.Name</span>
+        </a>
+      }
+    </div>
+  }
+</section> *@
+
+<!-- ============ RNLER ============ -->
+<section id="urunler" class="max-w-7xl mx-auto px-4 pt-10 pb-16">
+  <div class="flex items-end justify-between mb-5">
+    <h2 class="text-xl sm:text-2xl font-extrabold">One Cikan runler</h2>
+    <a asp-area="" asp-controller="Product" asp-action="Index" class="text-sm font-semibold text-brand-green hover:underline">Tumunu Gor <i class="fa-solid fa-chevron-right text-xs"></i></a>
+  </div>
+
+  @if (!Model.Any())
+  {
+    <div class="bg-white rounded-xl border border-gray-100 p-10 text-center text-gray-500">
+      Henuz urun eklenmemis.
+    </div>
+  }
+  else
+  {
+    <div id="product-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      @foreach (var p in Model)
+      {
+        @await Html.PartialAsync("_ProductCard", p)
+      }
+    </div>
+  }
+</section>
